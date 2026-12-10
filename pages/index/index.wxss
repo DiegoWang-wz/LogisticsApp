@@ -1,0 +1,233 @@
+/* pages/index/index.wxss — 物流流转工作台 */
+.home-page { padding: 24rpx 24rpx 48rpx; }
+
+/* 英雄身份卡 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  background: var(--grad-brand);
+  box-shadow: 0 16rpx 40rpx rgba(0, 49, 92, 0.24);
+}
+.hero-grid {
+  position: absolute;
+  top: -40rpx; right: -40rpx;
+  width: 280rpx; height: 280rpx;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.07) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(255,255,255,0.07) 1rpx, transparent 1rpx);
+  background-size: 28rpx 28rpx;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -60rpx; bottom: -100rpx;
+  width: 260rpx; height: 260rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,168,232,0.35), transparent 70%);
+  pointer-events: none;
+}
+.hero-top { position: relative; z-index: 1; }
+.hero-top .eyebrow { color: #7FD4FF; }
+.hero-badge {
+  display: inline-block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 2rpx;
+}
+.hero-user {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-top: 36rpx;
+}
+.avatar {
+  width: 88rpx; height: 88rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 2rpx solid rgba(255,255,255,0.4);
+  margin-right: 20rpx;
+}
+.avatar-default {
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 36rpx; font-weight: 600;
+  background: rgba(255,255,255,0.18);
+}
+.hero-meta { flex: 1; min-width: 0; }
+.hero-name { font-size: 34rpx; font-weight: 600; color: #fff; }
+.hero-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.7);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hero-arrow { color: rgba(255,255,255,0.6); font-size: 48rpx; }
+
+/* 待送达提醒条 */
+.transit-bar {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius);
+  padding: 22rpx 24rpx;
+  margin-bottom: 28rpx;
+  background: linear-gradient(135deg, #00A8E8, #006EA8);
+  box-shadow: 0 10rpx 28rpx rgba(0, 120, 180, 0.25);
+}
+.transit-bar-hover { opacity: 0.9; }
+.transit-icon {
+  width: 64rpx; height: 64rpx;
+  border-radius: 18rpx;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.transit-icon image { width: 38rpx; height: 38rpx; }
+.transit-text { flex: 1; min-width: 0; }
+.transit-title { font-size: 30rpx; font-weight: 600; color: #fff; }
+.transit-sub { margin-top: 6rpx; font-size: 22rpx; color: rgba(255,255,255,0.8); }
+.transit-cta {
+  font-size: 24rpx; color: #fff;
+  background: rgba(255,255,255,0.2);
+  padding: 10rpx 18rpx; border-radius: 30rpx;
+  white-space: nowrap;
+}
+
+/* 流程标题 */
+.section-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-sub);
+  letter-spacing: 2rpx;
+  margin: 0 4rpx 16rpx;
+}
+
+/* 流程入口卡片 */
+.entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 30rpx 26rpx;
+  box-shadow: var(--shadow);
+}
+.entry-hover { background: #F7FAFD; transform: scale(0.995); }
+.step-badge {
+  position: absolute;
+  top: 18rpx; right: 22rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #B9C7D4;
+  letter-spacing: 1rpx;
+}
+.entry-icon {
+  width: 96rpx; height: 96rpx;
+  border-radius: 22rpx;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0, 72, 131, 0.18);
+  flex-shrink: 0;
+}
+.entry-icon image { width: 52rpx; height: 52rpx; }
+.pickup-entry .entry-icon { background: linear-gradient(135deg, #205F92, #004883); }
+.delivery-entry .entry-icon { background: linear-gradient(135deg, #00A8E8, #004883); }
+.entry-main { flex: 1; min-width: 0; }
+.entry-title { font-size: 32rpx; font-weight: 600; letter-spacing: 1rpx; }
+.entry-desc { margin-top: 8rpx; color: var(--text-sub); font-size: 24rpx; }
+.entry-cta {
+  font-size: 24rpx;
+  color: var(--primary);
+  font-weight: 500;
+  padding: 10rpx 18rpx;
+  background: var(--primary-bg);
+  border-radius: 30rpx;
+  white-space: nowrap;
+  margin-top: 24rpx;
+}
+
+/* 流程连接线 */
+.flow-connector {
+  padding: 8rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.flow-line {
+  width: 2rpx;
+  height: 12rpx;
+  flex-shrink: 0;
+  background: var(--primary-light);
+  opacity: .5;
+}
+.flow-node {
+  width: 52rpx;
+  height: 52rpx;
+  flex-shrink: 0;
+  margin: 6rpx 0;
+  border-radius: 50%;
+  background: var(--primary-bg);
+  border: 1rpx solid var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flow-node image {
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+}
+
+/* 最近记录 */
+.recent-card { margin-top: 28rpx; }
+.recent-head { margin-bottom: 8rpx; }
+.more { font-size: 24rpx; color: var(--primary); font-weight: 500; }
+.empty {
+  padding: 56rpx 0;
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 26rpx;
+}
+.empty-icon { width: 88rpx; height: 88rpx; margin: 0 auto 16rpx; opacity: 0.7; }
+.empty-sub { margin-top: 8rpx; font-size: 22rpx; color: var(--text-faint); }
+
+.recent-item {
+  display: flex; align-items: center;
+  padding: 22rpx 4rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+.recent-item:last-child { border-bottom: none; }
+.status-dot {
+  width: 12rpx; height: 12rpx;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.status-dot.done { background: var(--success); }
+.recent-left { flex: 1; min-width: 0; }
+.recent-no {
+  font-size: 28rpx; font-weight: 600;
+  color: var(--text);
+  letter-spacing: 1rpx;
+}
+.recent-meta { margin-top: 8rpx; font-size: 22rpx; color: var(--text-sub); }
+.status-tag {
+  font-size: 20rpx;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 8rpx 16rpx; border-radius: 24rpx;
+  flex-shrink: 0;
+}
+.status-tag.done {
+  color: var(--success);
+  background: rgba(14,159,110,0.10);
+}

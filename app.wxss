@@ -1,0 +1,150 @@
+/* app.wxss — 全局设计系统 | 科技制造 · 简约大气 · 理性科技感 */
+page {
+  /* 品牌色阶：源自 JIECANG logo 取色 #004883 */
+  --primary: #004883;          /* 品牌深蓝 · 主色 */
+  --primary-deep: #00315C;     /* 深蓝 · 渐变暗端 */
+  --primary-light: #205F92;    /* 亮蓝 · 渐变亮端 */
+  --primary-lighter: #4075A2;  /* 浅蓝 · 高光 */
+  --accent: #00A8E8;           /* 科技青 · 点缀高光 */
+  --primary-bg: rgba(0, 72, 131, 0.08);
+  --accent-bg: rgba(0, 168, 232, 0.10);
+  --primary-disabled: #A8BCCC;
+
+  --danger: #E5484D;
+  --success: #0E9F6E;
+  --warning: #C46A00;
+
+  --text: #1A2A3A;             /* 主文字 · 高对比 */
+  --text-sub: #7B8B9A;         /* 次要文字 */
+  --text-faint: #AEBBC7;       /* 弱化文字 */
+  --bg: #F2F5F9;               /* 冷灰蓝背景 */
+  --card: #FFFFFF;
+  --line: #E8EDF3;
+
+  --radius: 20rpx;
+  --radius-sm: 12rpx;
+  --radius-lg: 28rpx;
+  --shadow: 0 6rpx 28rpx rgba(0, 49, 92, 0.06);
+  --shadow-md: 0 12rpx 40rpx rgba(0, 49, 92, 0.10);
+  --grad-brand: linear-gradient(135deg, #205F92 0%, #004883 55%, #00315C 100%);
+  --grad-accent: linear-gradient(135deg, #00A8E8 0%, #004883 100%);
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', sans-serif;
+  font-size: 28rpx;
+  color: var(--text);
+  background: var(--bg);
+  box-sizing: border-box;
+}
+
+view, text, input, button, image, navigator {
+  box-sizing: border-box;
+}
+
+/* 页面容器：极淡点阵纹理，营造理性科技氛围 */
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(0, 72, 131, 0.045) 1rpx, transparent 1rpx);
+  background-size: 28rpx 28rpx;
+}
+
+/* 通用卡片：白底 · 细边 · 柔和阴影 */
+.card {
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.row { display: flex; align-items: center; }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.muted { color: var(--text-sub); font-size: 24rpx; }
+
+/* 区块标题：左侧青色短竖线，强化秩序感 */
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+.section-title::before {
+  content: '';
+  width: 6rpx;
+  height: 30rpx;
+  border-radius: 6rpx;
+  background: var(--accent);
+  margin-right: 16rpx;
+}
+
+/* 眉标：小号科技青标签 */
+.eyebrow {
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* 微信 button 默认 padding/line-height 会导致文字偏离中心，统一 flex 居中 */
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--grad-brand);
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  height: 92rpx;
+  box-shadow: 0 10rpx 24rpx rgba(0, 72, 131, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+/* 顶部高光，制造玻璃质感 */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0));
+  pointer-events: none;
+}
+.btn-primary::after { border: none; }
+.btn-primary[disabled] {
+  background: var(--primary-disabled);
+  box-shadow: none;
+}
+
+/* 描边按钮：品牌蓝 */
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--primary);
+  border: 1rpx solid var(--primary);
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  height: 84rpx;
+}
+.btn-ghost::after { border: none; }
+
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

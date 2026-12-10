@@ -1,0 +1,124 @@
+<!-- pages/code-sign/code-sign.wxml — 取货登记 -->
+<view class="page code-page">
+
+  <!-- 步骤 1：物流单号 -->
+  <view class="card">
+    <view class="card-title"><text class="step">1</text> 物流单号</view>
+    <view class="tabs">
+      <view class="tab {{mode === 'scan' ? 'active' : ''}}" data-mode="scan" bindtap="onTab">
+        <image src="/assets/icons/ic-scan.png" mode="aspectFit" />扫码
+      </view>
+      <view class="tab {{mode === 'ocr' ? 'active' : ''}}" data-mode="ocr" bindtap="onTab">
+        <image src="/assets/icons/ic-camera.png" mode="aspectFit" />OCR识别
+      </view>
+      <view class="tab {{mode === 'manual' ? 'active' : ''}}" data-mode="manual" bindtap="onTab">
+        <image src="/assets/icons/ic-badge.png" mode="aspectFit" />手输
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'scan'}}" class="panel">
+      <view class="panel-desc">扫描快递面单上的条形码 / 二维码</view>
+      <button class="btn-primary action-btn" bindtap="onScan">打开摄像头扫码</button>
+    </view>
+
+    <view wx:if="{{mode === 'ocr'}}" class="panel">
+      <view class="panel-desc">拍摄面单自动识别单号（需部署 OCR 云函数）</view>
+      <button class="btn-primary action-btn" bindtap="onOcr">选择图片并识别</button>
+      <view class="notice">Demo 阶段 OCR 未部署，识别失败自动切换到手输，不阻断取货。</view>
+      <image wx:if="{{ocrImage}}" class="ocr-image" src="{{ocrImage}}" mode="aspectFit" />
+    </view>
+
+    <view wx:if="{{mode === 'manual'}}" class="panel">
+      <view class="panel-desc">直接输入快递物流单号</view>
+      <input
+        class="waybill-input"
+        value="{{waybillNo}}"
+        bindinput="onWaybillInput"
+        bindblur="onWaybillBlur"
+        placeholder="请输入物流单号"
+        maxlength="40"
+      />
+    </view>
+
+    <view class="result-box">
+      <view class="result-label">物流单号（可修改）</view>
+      <input
+        class="result-input"
+        value="{{waybillNo}}"
+        bindinput="onWaybillInput"
+        bindblur="onWaybillBlur"
+        placeholder="请确认物流单号"
+        maxlength="40"
+      />
+      <view class="source-tag">来源：{{sourceText}}</view>
+    </view>
+  </view>
+
+  <!-- 步骤 2：交货单号 -->
+  <view class="card">
+    <view class="card-title"><text class="step">2</text> 交货单号</view>
+    <view class="panel-desc">与本次取货绑定的公司交货单，扫码或手输</view>
+    <view class="delivery-row">
+      <input
+        class="delivery-input"
+        value="{{deliveryNo}}"
+        bindinput="onDeliveryInput"
+        bindblur="onDeliveryBlur"
+        placeholder="请输入 / 扫描交货单号"
+        maxlength="40"
+      />
+      <view class="scan-mini" bindtap="onScanDelivery">
+        <image src="/assets/icons/ic-scan.png" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="bind-hint">
+      <image src="/assets/icons/ic-check.png" mode="aspectFit" />
+      取货时物流单与交货单一对一绑定，送达时按物流单核对
+    </view>
+  </view>
+
+  <!-- 步骤 3：取货交接照 -->
+  <view class="card">
+    <view class="card-title"><text class="step">3</text> 取货交接照</view>
+    <view class="photo-box {{previewPath ? 'has-photo' : ''}}" bindtap="onPreviewPhoto">
+      <image wx:if="{{previewPath}}" class="photo" src="{{previewPath}}" mode="aspectFit" />
+      <view wx:else class="photo-empty" bindtap="onChooseMedia">
+        <view class="photo-placeholder-icon">
+          <image src="/assets/icons/ic-camera.png" mode="aspectFit" />
+        </view>
+        <view class="photo-placeholder-text">点击拍摄取货交接照</view>
+        <view class="photo-placeholder-sub">自动叠加时间、地点、单号水印</view>
+      </view>
+      <view wx:if="{{previewPath}}" class="photo-corner">已拍摄</view>
+    </view>
+    <button class="btn-action btn-action-primary" bindtap="onChooseMedia">
+      <image src="/assets/icons/ic-camera.png" mode="aspectFit" />
+      {{photoPath ? '重新拍照' : '拍照 / 选择照片'}}
+    </button>
+
+    <view class="info-row">
+      <image class="info-icon" src="/assets/icons/ic-clock.png" mode="aspectFit" />
+      <text class="info-label">取货时间</text>
+      <text class="info-value">{{timeText || '—'}}</text>
+    </view>
+    <view class="info-row info-row-tap" bindtap="onRetryLocate">
+      <image class="info-icon" src="/assets/icons/ic-location.png" mode="aspectFit" />
+      <text class="info-label">取货地点</text>
+      <text class="info-value {{addressSource === 'none' && !addressLoading ? 'link-value' : ''}}">{{addressLoading ? '正在自动定位...' : addressText}}</text>
+      <text wx:if="{{addressSource !== 'none' && !addressLoading}}" class="retry-tag">重新定位</text>
+    </view>
+    <view wx:if="{{addressSource === 'amap'}}" class="addr-tip success">
+      <image src="/assets/icons/ic-check.png" mode="aspectFit" /> 已自动获取真实地址（点击可重新定位）
+    </view>
+    <view wx:elif="{{addressSource === 'coord' && !keyConfigured}}" class="addr-tip warn">未配置高德 key，当前只显示经纬度。按清单申请并填入 key 后即可显示真实地址</view>
+    <view wx:elif="{{addressSource === 'coord' && keyConfigured}}" class="addr-tip warn">地址解析失败（检查 key 服务平台是否为「Web服务」/ 合法域名 / 配额），当前显示经纬度</view>
+    <view wx:if="{{regenerating}}" class="hint">正在更新水印…</view>
+  </view>
+
+  <button class="btn-primary submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
+    {{submitting ? '保存中...' : '确认取货登记'}}
+  </button>
+
+  <!-- Canvas 2D 节点：始终渲染，放到屏幕外，禁止 wx:if -->
+  <canvas type="2d" id="wmCanvas" class="offscreen-canvas"></canvas>
+</view>

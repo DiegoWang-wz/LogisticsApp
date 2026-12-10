@@ -1,0 +1,105 @@
+/* pages/login/login.wxss — 品牌登录 */
+.login-page { padding-top: 72rpx; }
+
+/* 品牌区 */
+.brand { text-align: center; margin-bottom: 56rpx; }
+.brand-logo {
+  width: 144rpx; height: 144rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 38rpx;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--grad-brand);
+  box-shadow: 0 16rpx 36rpx rgba(0, 72, 131, 0.28);
+  position: relative;
+}
+.brand-logo::after {
+  content: '';
+  position: absolute; inset: -8rpx;
+  border-radius: 44rpx;
+  border: 1rpx solid rgba(0, 168, 232, 0.35);
+}
+.brand-logo image { width: 96rpx; height: 96rpx; }
+.brand-title {
+  font-size: 42rpx; font-weight: 700;
+  letter-spacing: 4rpx;
+  color: var(--primary-deep);
+}
+.brand-sub {
+  margin-top: 10rpx;
+  color: var(--text-sub);
+  font-size: 24rpx;
+  letter-spacing: 3rpx;
+}
+
+/* 步骤序号 */
+.section-title .step {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 38rpx; height: 38rpx;
+  border-radius: 12rpx;
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 22rpx; font-weight: 700;
+  margin-right: 16rpx;
+}
+
+/* 微信头像 + 昵称 */
+.wechat-row { display: flex; align-items: center; margin: 28rpx 0 24rpx; }
+.avatar-btn {
+  padding: 0; margin: 0 24rpx 0 0;
+  width: 112rpx; height: 112rpx;
+  background: transparent; line-height: 1;
+}
+.avatar-btn::after { border: none; }
+.avatar {
+  width: 112rpx; height: 112rpx;
+  border-radius: 50%;
+  background: #EEF2F6;
+}
+.avatar-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background: #EEF2F6;
+  border: 2rpx dashed #C6D3DF;
+}
+.avatar-placeholder image { width: 48rpx; height: 48rpx; opacity: 0.6; }
+.wechat-info { flex: 1; min-width: 0; }
+.field-label { color: var(--text-sub); font-size: 24rpx; margin-bottom: 10rpx; display: block; }
+.nickname-input {
+  font-size: 30rpx;
+  border-bottom: 1rpx solid var(--line);
+  padding: 8rpx 0;
+  color: var(--text);
+}
+.verified {
+  display: flex; align-items: center;
+  margin-top: 14rpx; font-size: 24rpx; color: var(--success);
+}
+.verified image { width: 28rpx; height: 28rpx; margin-right: 8rpx; }
+.verified.muted { color: var(--text-faint); }
+
+/* 表单项 */
+.form-item {
+  display: flex; align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+.form-item:first-of-type { margin-top: 12rpx; }
+.form-item:last-child { border-bottom: none; }
+.form-icon { width: 40rpx; height: 40rpx; margin-right: 16rpx; flex-shrink: 0; }
+.form-item .field-label { width: 200rpx; flex-shrink: 0; margin: 0; font-size: 26rpx; color: var(--text); }
+.form-value { flex: 1; font-size: 28rpx; color: var(--text); }
+.placeholder { color: var(--text-faint); }
+.arrow { color: var(--text-faint); font-size: 40rpx; margin-left: 8rpx; }
+
+.login-btn { margin-top: 8rpx; }
+.submit-btn { margin-top: 8rpx; }
+
+/* 隐私提示 */
+.privacy-tip {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-sub);
+  font-size: 22rpx;
+  margin: 32rpx 0;
+}
+.privacy-icon { width: 28rpx; height: 28rpx; margin-right: 10rpx; }
+.link { color: var(--primary); }

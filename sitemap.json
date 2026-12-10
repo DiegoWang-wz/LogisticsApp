@@ -1,0 +1,9 @@
+{
+  "desc": "物流签收 demo 不参与搜索收录",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

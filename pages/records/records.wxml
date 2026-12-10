@@ -1,0 +1,82 @@
+<!-- pages/records/records.wxml — 物流记录 -->
+<view class="page records-page">
+
+  <view class="filter-bar">
+    <view
+      wx:for="{{filters}}"
+      wx:key="key"
+      class="filter {{filter === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onFilter"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <image class="empty-icon" src="/assets/icons/ic-empty.png" mode="aspectFit" />
+    <view>暂无{{filter === 'transit' ? '运输中' : (filter === 'delivered' ? '已送达' : '')}}物流记录</view>
+    <view class="empty-sub">从「取货登记」开始一趟取送吧</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card record-card">
+    <view class="record-accent {{item.statusDone ? 'done' : ''}}"></view>
+    <view class="row-between record-head" bindtap="onToggle" data-id="{{item.id}}">
+      <view class="waybill">{{item.waybillNo}}</view>
+      <view class="status-tag {{item.statusDone ? 'done' : ''}}">{{item.statusText}}</view>
+    </view>
+
+    <view class="delivery-no-row" bindtap="onToggle" data-id="{{item.id}}">
+      <image src="/assets/icons/ic-company.png" mode="aspectFit" />
+      交货单 {{item.deliveryNo}}
+    </view>
+    <view class="record-meta" bindtap="onToggle" data-id="{{item.id}}">
+      取货 {{item.pickupTimeText}}{{item.statusDone ? ' · 已送达' : ''}}
+    </view>
+
+    <!-- 双阶段照片缩略 -->
+    <view class="photo-pair" bindtap="onToggle" data-id="{{item.id}}">
+      <view class="photo-cell">
+        <image wx:if="{{item.pickup && item.pickup.photoPath}}" src="{{item.pickup.photoPath}}" mode="aspectFill" />
+        <view wx:else class="photo-placeholder">无</view>
+        <view class="photo-label">取货照</view>
+      </view>
+      <view class="photo-arrow">›</view>
+      <view class="photo-cell">
+        <image wx:if="{{item.hasDelivery}}" src="{{item.delivery.photoPath}}" mode="aspectFill" />
+        <view wx:else class="photo-placeholder pending">待送达</view>
+        <view class="photo-label">送达照</view>
+      </view>
+    </view>
+
+    <view wx:if="{{expandedId === item.id}}" class="detail">
+      <view class="detail-section-title">
+        <image src="/assets/icons/ic-company.png" mode="aspectFit" /> 取货信息
+      </view>
+      <view class="detail-row"><text>取货时间</text><text>{{item.pickupFullTime}}</text></view>
+      <view class="detail-row"><text>取货地点</text><text>{{item.pickupAddress}}</text></view>
+      <view class="detail-row"><text>物流来源</text><text>{{item.sourceText}}</text></view>
+
+      <view class="detail-section-title">
+        <image src="/assets/icons/ic-camera.png" mode="aspectFit" /> 送达信息
+      </view>
+      <view wx:if="{{item.statusDone}}" class="detail-row"><text>送达时间</text><text>{{item.deliveryFullTime}}</text></view>
+      <view wx:if="{{item.statusDone}}" class="detail-row"><text>送达地点</text><text>{{item.deliveryAddress}}</text></view>
+      <view wx:if="{{!item.statusDone}}" class="detail-empty">尚未送达</view>
+      <view class="detail-row"><text>定位坐标</text><text>{{item.coordText}}</text></view>
+      <view class="detail-row"><text>记录编号</text><text>{{item.id}}</text></view>
+
+      <!-- 大图查看 -->
+      <view class="photo-links">
+        <view wx:if="{{item.pickup && item.pickup.photoPath}}" class="photo-link" bindtap="onPreview" data-path="{{item.pickup.photoPath}}">查看取货照 ›</view>
+        <view wx:if="{{item.hasDelivery}}" class="photo-link" bindtap="onPreview" data-path="{{item.delivery.photoPath}}">查看送达照 ›</view>
+      </view>
+
+      <view wx:if="{{!item.statusDone}}" class="detail-actions">
+        <button class="btn-primary go-delivery" bindtap="onGoDelivery" data-id="{{item.id}}">去送达拍照</button>
+      </view>
+
+      <button class="delete-btn" size="mini" bindtap="onDelete" data-id="{{item.id}}">
+        <image src="/assets/icons/ic-trash.png" mode="aspectFit" /> 删除此记录
+      </button>
+    </view>
+  </view>
+</view>

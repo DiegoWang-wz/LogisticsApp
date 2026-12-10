@@ -1,0 +1,230 @@
+/* pages/code-sign/code-sign.wxss — 取货登记 */
+.code-page { padding-bottom: 180rpx; }
+
+.card-title {
+  font-size: 30rpx; font-weight: 600;
+  margin-bottom: 24rpx;
+  display: flex; align-items: center;
+}
+.step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38rpx; height: 38rpx;
+  border-radius: 12rpx;
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-size: 22rpx; font-weight: 700;
+  margin-right: 16rpx;
+}
+
+/* 分段控件 */
+.tabs {
+  display: flex;
+  background: #EEF2F6;
+  border-radius: 18rpx;
+  padding: 8rpx;
+  margin-bottom: 28rpx;
+}
+.tab {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  color: var(--text-sub);
+  border-radius: 14rpx;
+  transition: all 0.2s;
+}
+.tab image { width: 34rpx; height: 34rpx; margin-right: 10rpx; opacity: 0.6; }
+.tab.active {
+  background: #fff;
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 4rpx 14rpx rgba(0, 49, 92, 0.10);
+}
+.tab.active image { opacity: 1; }
+
+.panel { min-height: 120rpx; }
+.panel-desc { color: var(--text-sub); font-size: 25rpx; margin-bottom: 20rpx; line-height: 1.6; }
+.action-btn { width: 100%; margin-bottom: 8rpx; }
+.notice {
+  margin-top: 18rpx; padding: 18rpx 20rpx;
+  background: rgba(196,106,0,0.08);
+  color: var(--warning);
+  border-left: 4rpx solid var(--warning);
+  border-radius: 10rpx; font-size: 22rpx; line-height: 1.6;
+}
+.ocr-image {
+  width: 100%; height: 220rpx;
+  margin-top: 16rpx;
+  border-radius: 14rpx;
+  background: #F5F8FB;
+}
+
+.waybill-input, .delivery-input {
+  width: 100%; height: 88rpx;
+  padding: 0 24rpx;
+  background: #F5F8FB;
+  border: 1rpx solid var(--line);
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+  color: var(--text);
+}
+
+.result-box {
+  margin-top: 32rpx;
+  padding-top: 28rpx;
+  border-top: 1rpx solid var(--line);
+}
+.result-label { font-size: 26rpx; color: var(--text-sub); margin-bottom: 14rpx; }
+.result-input {
+  width: 100%; height: 92rpx;
+  padding: 0 24rpx;
+  border: 2rpx solid var(--primary);
+  border-radius: 16rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: var(--primary-deep);
+  background: var(--primary-bg);
+}
+.source-tag {
+  margin-top: 16rpx; font-size: 22rpx;
+  color: var(--text-sub);
+  display: inline-block;
+  background: #EEF2F6;
+  padding: 8rpx 18rpx;
+  border-radius: 24rpx;
+}
+
+/* 交货单录入 */
+.delivery-row { display: flex; align-items: center; gap: 16rpx; }
+.delivery-row .delivery-input { flex: 1; min-width: 0; }
+.scan-mini {
+  width: 88rpx; height: 88rpx;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary-bg);
+  border: 1rpx solid var(--primary);
+  border-radius: 16rpx;
+}
+.scan-mini image { width: 44rpx; height: 44rpx; }
+.bind-hint {
+  display: flex; align-items: center;
+  margin-top: 20rpx;
+  font-size: 22rpx; color: var(--primary);
+  background: var(--primary-bg);
+  padding: 16rpx 18rpx; border-radius: 12rpx;
+  line-height: 1.5;
+}
+.bind-hint image { width: 28rpx; height: 28rpx; margin-right: 12rpx; flex-shrink: 0; }
+
+/* 取货照片 */
+.photo-box {
+  width: 100%; height: 420rpx;
+  background: #F5F8FB;
+  border: 2rpx dashed #C6D3DF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20rpx;
+  position: relative;
+}
+.photo-box.has-photo { border-style: solid; border-color: var(--line); }
+.photo { width: 100%; height: 100%; }
+.photo-empty {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.photo-placeholder-icon {
+  width: 116rpx; height: 116rpx;
+  border-radius: 32rpx;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, rgba(0,168,232,0.15), rgba(0,72,131,0.12));
+  margin-bottom: 22rpx;
+}
+.photo-placeholder-icon image { width: 62rpx; height: 62rpx; }
+.photo-placeholder-text { color: var(--text); font-size: 28rpx; font-weight: 500; }
+.photo-placeholder-sub { color: var(--text-faint); font-size: 22rpx; margin-top: 10rpx; }
+.photo-corner {
+  position: absolute; top: 16rpx; right: 16rpx;
+  font-size: 20rpx; color: #fff;
+  background: rgba(0, 72, 131, 0.75);
+  padding: 8rpx 18rpx; border-radius: 24rpx;
+}
+
+/* 水印信息行 */
+.info-row {
+  display: flex; align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  font-size: 26rpx;
+}
+.info-row:last-of-type { border-bottom: none; }
+.info-icon { width: 36rpx; height: 36rpx; margin-right: 14rpx; flex-shrink: 0; }
+.info-label { width: 150rpx; flex-shrink: 0; color: var(--text-sub); }
+.info-value { flex: 1; line-height: 1.5; word-break: break-all; color: var(--text); font-weight: 500; }
+.hint { color: var(--text-sub); font-size: 22rpx; margin-top: 14rpx; line-height: 1.6; }
+.addr-tip {
+  display: flex; align-items: center;
+  margin-top: 16rpx; font-size: 22rpx;
+  padding: 14rpx 18rpx; border-radius: 12rpx;
+}
+.addr-tip image { width: 28rpx; height: 28rpx; margin-right: 10rpx; }
+.addr-tip.success { color: var(--success); background: rgba(14,159,110,0.08); }
+.addr-tip.warn { color: var(--warning); background: rgba(196,106,0,0.08); border-left: 4rpx solid var(--warning); }
+
+/* 图标操作按钮：主次分明，替代细描边胶囊 */
+.btn-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 96rpx;
+  margin-top: 20rpx;
+  border-radius: 18rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  white-space: nowrap;
+}
+.btn-action::after { border: none; }
+.btn-action image {
+  width: 40rpx; height: 40rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+/* 主操作：浅蓝底 + 蓝字蓝边 */
+.btn-action-primary {
+  background: var(--primary-bg);
+  color: var(--primary-deep);
+  border: 1rpx solid var(--primary);
+}
+/* 地址行：整行可点重新定位 */
+.info-row-tap:active { background: var(--primary-bg); }
+.link-value { color: var(--primary); }
+.retry-tag {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: var(--primary);
+  background: var(--primary-bg);
+  padding: 6rpx 14rpx;
+  border-radius: 20rpx;
+  margin-left: 10rpx;
+}
+
+.submit-btn {
+  position: fixed;
+  left: 24rpx; right: 24rpx; bottom: 40rpx;
+  z-index: 10;
+}
+
+/* Canvas 放到屏幕外，始终渲染 */
+.offscreen-canvas {
+  position: fixed;
+  left: -99999rpx;
+  top: -99999rpx;
+  width: 750px;
+  height: 1000px;
+}

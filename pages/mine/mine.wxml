@@ -1,0 +1,60 @@
+<!-- pages/mine/mine.wxml — 我的 -->
+<view class="page mine-page">
+
+  <!-- 个人资料卡 -->
+  <view class="profile">
+    <view class="profile-grid"></view>
+    <image wx:if="{{user.avatarUrl}}" class="avatar" src="{{user.avatarUrl}}" mode="aspectFill" />
+    <view wx:else class="avatar avatar-default">签</view>
+    <view class="profile-main">
+      <view class="profile-name">{{user.nickname || '快递员'}}</view>
+      <view class="profile-sub">{{user.expressCompany || '未绑定快递公司'}}</view>
+    </view>
+    <image class="profile-badge" src="/assets/icons/ic-badge.png" mode="aspectFit" />
+  </view>
+
+  <!-- 信息面板 -->
+  <view class="card info-card">
+    <view class="row-between info-row">
+      <view class="info-left">
+        <image class="info-icon" src="/assets/icons/ic-company.png" mode="aspectFit" />
+        <text class="info-label">所属快递公司</text>
+      </view>
+      <text class="info-value">{{user.expressCompany || '未绑定'}}</text>
+    </view>
+    <view class="row-between info-row">
+      <view class="info-left">
+        <image class="info-icon" src="/assets/icons/ic-badge.png" mode="aspectFit" />
+        <text class="info-label">工号</text>
+      </view>
+      <text class="info-value">{{user.staffNo || '未填写'}}</text>
+    </view>
+    <view class="row-between info-row">
+      <view class="info-left">
+        <image class="info-icon" src="/assets/icons/ic-data.png" mode="aspectFit" />
+        <text class="info-label">物流记录</text>
+      </view>
+      <text class="info-value">{{recordCount}} 条</text>
+    </view>
+    <view class="row-between info-row">
+      <view class="info-left">
+        <image class="info-icon" src="/assets/icons/ic-storage.png" mode="aspectFit" />
+        <text class="info-label">数据存储</text>
+      </view>
+      <text class="info-value">本机本地存储</text>
+    </view>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="section-label">账号设置</view>
+  <button class="btn-primary rebind-btn" bindtap="onRebind">修改绑定信息</button>
+  <button class="btn-ghost btn-danger" bindtap="onClear">
+    <image class="btn-icon" src="/assets/icons/ic-trash.png" mode="aspectFit" /> 清空本地物流记录
+  </button>
+  <button class="btn-ghost logout" bindtap="onLogout">退出登录</button>
+
+  <view class="about">
+    Demo 版数据仅保存在本机，卸载或清除缓存后会丢失。
+    正式版建议接入云数据库，并做好定位/相册等隐私接口的授权与隐私协议配置。
+  </view>
+</view>

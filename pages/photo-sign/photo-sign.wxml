@@ -1,0 +1,104 @@
+<!-- pages/photo-sign/photo-sign.wxml — 送达拍照 -->
+<view class="page sign-page">
+
+  <!-- 待送达任务选择 -->
+  <view class="card">
+    <view class="card-head">
+      <view class="card-title"><text class="step">1</text> 选择待送达物流单</view>
+      <view class="scan-trigger" bindtap="onScanWaybill">
+        <image src="/assets/icons/ic-scan.png" mode="aspectFit" />扫码定位
+      </view>
+    </view>
+
+    <view wx:if="{{transitList.length === 0}}" class="no-task">
+      <image src="/assets/icons/ic-empty.png" mode="aspectFit" />
+      <view>暂无待送达任务</view>
+      <view class="no-task-sub">请先到「取货登记」完成取货</view>
+    </view>
+
+    <view wx:else class="task-list">
+      <view
+        wx:for="{{transitList}}"
+        wx:key="id"
+        class="task-item {{selectedId === item.id ? 'selected' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelect"
+      >
+        <view class="task-radio">
+          <image wx:if="{{selectedId === item.id}}" src="/assets/icons/ic-check.png" mode="aspectFit" />
+        </view>
+        <view class="task-main">
+          <view class="task-no">{{item.waybillNo}}</view>
+          <view class="task-meta">交货单 {{item.deliveryNo}} · 取货 {{item.pickupTimeText}}</view>
+        </view>
+        <view class="task-status">运输中</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选中单核对信息 -->
+  <view wx:if="{{record}}" class="card verify-card">
+    <view class="card-title"><text class="step">2</text> 核对取货信息</view>
+    <view class="verify-grid">
+      <view class="verify-item">
+        <view class="verify-label">物流单号</view>
+        <view class="verify-value">{{record.waybillNo}}</view>
+      </view>
+      <view class="verify-item">
+        <view class="verify-label">交货单号</view>
+        <view class="verify-value">{{record.deliveryNo}}</view>
+      </view>
+    </view>
+    <view class="pickup-row" bindtap="onPreviewPickup">
+      <image class="pickup-thumb" src="{{record.pickup.photoPath}}" mode="aspectFill" />
+      <view class="pickup-info">
+        <view class="pickup-title">取货交接照</view>
+        <view class="pickup-meta">{{record.pickup.timeText}} · {{record.pickup.addressText}}</view>
+      </view>
+      <view class="pickup-view">查看 ›</view>
+    </view>
+  </view>
+
+  <!-- 送达拍照 -->
+  <view class="card">
+    <view class="card-title"><text class="step">3</text> 送达拍照留存</view>
+    <view class="photo-box {{previewPath ? 'has-photo' : ''}}" bindtap="onPreviewPhoto">
+      <image wx:if="{{previewPath}}" class="photo" src="{{previewPath}}" mode="aspectFit" />
+      <view wx:else class="photo-empty" bindtap="onChooseMedia">
+        <view class="photo-placeholder-icon">
+          <image src="/assets/icons/ic-camera.png" mode="aspectFit" />
+        </view>
+        <view class="photo-placeholder-text">点击拍摄送达照片</view>
+        <view class="photo-placeholder-sub">自动叠加送达时间、地点、单号水印</view>
+      </view>
+      <view wx:if="{{previewPath}}" class="photo-corner">已拍摄</view>
+    </view>
+    <button class="btn-ghost" bindtap="onChooseMedia">
+      {{photoPath ? '重新拍照' : '拍照 / 选择照片'}}
+    </button>
+
+    <view class="info-row">
+      <image class="info-icon" src="/assets/icons/ic-clock.png" mode="aspectFit" />
+      <text class="info-label">送达时间</text>
+      <text class="info-value">{{timeText || '—'}}</text>
+    </view>
+    <view class="info-row">
+      <image class="info-icon" src="/assets/icons/ic-location.png" mode="aspectFit" />
+      <text class="info-label">送达地点</text>
+      <text class="info-value">{{addressLoading ? '正在解析地址...' : addressText}}</text>
+    </view>
+    <view wx:if="{{addressSource === 'amap'}}" class="addr-tip success">
+      <image src="/assets/icons/ic-check.png" mode="aspectFit" /> 已解析真实地址（高德地图）
+    </view>
+    <view wx:elif="{{addressSource === 'coord'}}" class="addr-tip warn">当前仅显示经纬度，可点下方按钮手动选地址</view>
+    <button class="btn-ghost" bindtap="onChooseLocation">在地图上选择位置（真实地址）</button>
+    <view wx:if="{{regenerating}}" class="hint">正在更新水印…</view>
+  </view>
+
+  <button class="btn-primary submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
+    {{submitting ? '保存中...' : '确认送达并留存'}}
+  </button>
+
+  <!-- Canvas 2D 节点：始终渲染，放到屏幕外，禁止 wx:if -->
+  <canvas type="2d" id="wmCanvas" class="offscreen-canvas"></canvas>
+</view>

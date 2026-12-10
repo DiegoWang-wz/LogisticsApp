@@ -1,0 +1,80 @@
+<!-- pages/login/login.wxml — 微信登录 + 签收身份绑定 -->
+<view class="page login-page">
+
+  <!-- 品牌区 -->
+  <view class="brand">
+    <view class="brand-logo">
+      <image src="/assets/icons/ic-logo.png" mode="aspectFit" />
+    </view>
+    <view class="brand-title">物流取送</view>
+    <view class="brand-sub">取货留证 · 送达可溯</view>
+  </view>
+
+  <!-- 步骤 1：微信账号登录 -->
+  <view class="card">
+    <view class="section-title"><text class="step">1</text> 微信账号登录</view>
+    <view class="wechat-row">
+      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-placeholder">
+          <image src="/assets/icons/ic-plus.png" mode="aspectFit" />
+        </view>
+      </button>
+      <view class="wechat-info">
+        <view class="field-label">微信昵称（选填）</view>
+        <input
+          class="nickname-input"
+          type="nickname"
+          value="{{nickname}}"
+          bind:change="onNicknameChange"
+          placeholder="点击填写昵称"
+        />
+        <view wx:if="{{logined}}" class="verified">
+          <image src="/assets/icons/ic-check.png" mode="aspectFit" /> 微信账号已验证
+        </view>
+        <view wx:else class="verified muted">尚未验证</view>
+      </view>
+    </view>
+    <button class="btn-primary login-btn" bindtap="onWxLogin" disabled="{{logined}}">
+      {{logined ? '已登录' : '微信一键登录'}}
+    </button>
+  </view>
+
+  <!-- 步骤 2：绑定快递公司与工号 -->
+  <view class="card">
+    <view class="section-title"><text class="step">2</text> 绑定签收身份</view>
+
+    <picker mode="selector" range="{{companies}}" value="{{companyIndex}}" bindchange="onCompanyChange">
+      <view class="form-item">
+        <image class="form-icon" src="/assets/icons/ic-company.png" mode="aspectFit" />
+        <text class="field-label">所属快递公司</text>
+        <view class="form-value {{company ? '' : 'placeholder'}}">
+          {{company || '请选择快递公司'}}
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+
+    <view class="form-item">
+      <image class="form-icon" src="/assets/icons/ic-badge.png" mode="aspectFit" />
+      <text class="field-label">工号（选填）</text>
+      <input
+        class="form-value"
+        value="{{staffNo}}"
+        bindinput="onStaffNoInput"
+        placeholder="请输入工号"
+        maxlength="20"
+      />
+    </view>
+  </view>
+
+  <view class="privacy-tip">
+    <image class="privacy-icon" src="/assets/icons/ic-shield.png" mode="aspectFit" />
+    登录即表示同意
+    <navigator class="link" open-type="openPrivacyContract">《用户隐私保护指引》</navigator>
+  </view>
+
+  <button class="btn-primary submit-btn" bindtap="onBind" disabled="{{binding}}">
+    {{binding ? '保存中...' : '完成绑定，开始签收'}}
+  </button>
+</view>

@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/photo-sign/photo-sign",
+    "pages/code-sign/code-sign",
+    "pages/records/records",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#004883",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "物流工作台",
+    "backgroundColor": "#f2f5f9",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8A99A8",
+    "selectedColor": "#004883",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "工作台",
+        "iconPath": "assets/icons/tab-home.png",
+        "selectedIconPath": "assets/icons/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "物流记录",
+        "iconPath": "assets/icons/tab-list.png",
+        "selectedIconPath": "assets/icons/tab-list-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/icons/tab-user.png",
+        "selectedIconPath": "assets/icons/tab-user-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于在签收照片上叠加定位水印，证明签收地点"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation", "chooseLocation"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
